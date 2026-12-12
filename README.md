@@ -40,6 +40,28 @@ That script fetches `main`, resets the checkout to it, and nothing else. Caddy's
 `file_server` reads from disk on each request, so static changes need no reload —
 only edits to `/etc/caddy/Caddyfile` do.
 
+## Update feeds
+
+The Enso app reads its Sparkle update feeds through this domain, so the feed
+URLs baked into shipped builds do not depend on where the GitHub repo lives:
+
+| Feed | URL in the app | Redirects to |
+| --- | --- | --- |
+| Stable | `https://enso.sh/appcast.xml` | `enso-appcast.xml` on the latest GitHub release |
+| Next | `https://enso.sh/appcast-next.xml` | `enso-next-appcast.xml` on the rolling `next` release |
+
+These are not files in this repo. They are two `redir` lines in the `enso.sh`
+block of `/etc/caddy/Caddyfile` on the server, sent with `Cache-Control:
+no-store`. Three rules:
+
+- They must keep answering for as long as any installed build is in use. If
+  they 404, those builds silently stop finding updates.
+- Keep them temporary (302). Clients cache permanent redirects and would never
+  see a new target.
+- If the app's GitHub repo moves, change the two targets in the Caddyfile and
+  reload Caddy. Do not add `appcast.xml` or `appcast-next.xml` to this repo;
+  the redirects win over files, so they would never be served.
+
 Until Dec 2026 the site lived in `website/` of
 [amanfromsolan/enso](https://github.com/amanfromsolan/enso); the history here was
 carried over from there.
