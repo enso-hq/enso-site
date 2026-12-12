@@ -25,7 +25,7 @@ deploy"). Anonymous HTTPS fetches from that server started getting 401s from
 GitHub in Sep 2026, so the remote must stay SSH:
 
     git clone --depth 1 \
-      git@github.com-enso-site:amanfromsolan/enso-site.git /var/www/enso-site
+      git@github.com-enso-site:enso-hq/enso-site.git /var/www/enso-site
 
 The web root is the repo root, so every file committed here is public at
 `enso.sh/<path>`, this README included. The `enso.sh` block in the Caddyfile
@@ -63,5 +63,5 @@ no-store`. Three rules:
   the redirects win over files, so they would never be served.
 
 Until Dec 2026 the site lived in `website/` of
-[amanfromsolan/enso](https://github.com/amanfromsolan/enso); the history here was
+[enso-hq/enso](https://github.com/enso-hq/enso); the history here was
 carried over from there.
