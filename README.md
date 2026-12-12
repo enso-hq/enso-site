@@ -5,15 +5,21 @@ directly, or serve the directory to exercise the root-relative asset paths:
 
     python3 -m http.server 8000
 
-## The download link is pinned
+## The download link is evergreen
 
-"Download for Mac" points at a specific release asset. It has to: GitHub's
-unpinned `/releases/latest/download/<name>` needs a stable filename, and our
-assets embed the version (`Enso-0.8.0.dmg`). So after cutting a release, bump
-both the `href` and the version in `.meta` in `index.html`, then redeploy.
+Nothing on this site changes when a release is cut.
 
-Serving a stable `Enso.dmg` asset alongside the versioned one would let the link
-become evergreen.
+"Download for Mac" points at `https://enso.sh/download`. That is not a file in
+this repo: it is a `redir` line in the `enso.sh` block of `/etc/caddy/Caddyfile`
+on the server, pointing at `Enso.dmg` on the latest stable GitHub release.
+`script/release.sh` in the app repo uploads each stable DMG twice, once as
+`Enso-<version>.dmg` and once under that fixed name, because GitHub's
+`/releases/latest/download/<name>` needs a filename that never changes.
+
+The version in the line under the buttons comes from GitHub's API when the page
+loads (the small script at the bottom of `index.html`). If that request fails,
+or JavaScript is off, the line shows no version. "Latest" skips prereleases, so
+Enso Next builds never show up in either place.
 
 ## Deployment
 
